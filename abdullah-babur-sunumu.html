@@ -564,6 +564,54 @@
       color: var(--muted);
       text-align: center;
     }
+    .trait-header {
+      margin-bottom: 24px;
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .trait-card {
+      padding: 28px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(4, 12, 24, 0.28));
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .trait-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .trait-icon {
+      display: block;
+      margin-bottom: 20px;
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      animation: emojiBob 3s ease-in-out infinite;
+    }
+
+    .trait-number {
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .trait-card h3 {
+      margin: 8px 0;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+    }
+
+    .trait-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
     .controls {
       position: fixed;
       right: 0;
@@ -853,13 +901,68 @@
           </div>
         </div>
       </section>
+      <section class="slide" aria-label="Physical features">
+        <div class="trait-header">
+          <p class="eyebrow">Abdullah Babur</p>
+          <h2>Physical Features</h2>
+        </div>
+        <p class="timeline-instruction">Three things that stand out about him.</p>
+        <div class="trait-grid">
+          <article class="trait-card">
+            <span class="trait-icon" aria-hidden="true">📏</span>
+            <span class="trait-number">01</span>
+            <h3>Tall</h3>
+            <p>He is tall.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-icon" aria-hidden="true">😎</span>
+            <span class="trait-number">02</span>
+            <h3>Handsome</h3>
+            <p>He is handsome.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-icon" aria-hidden="true">💇‍♂️</span>
+            <span class="trait-number">03</span>
+            <h3>Straight black hair</h3>
+            <p>He has straight black hair.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Personality traits">
+        <div class="trait-header">
+          <p class="eyebrow">Abdullah Babur</p>
+          <h2>Personality Traits</h2>
+        </div>
+        <p class="timeline-instruction">Three qualities that make him special.</p>
+        <div class="trait-grid">
+          <article class="trait-card">
+            <span class="trait-icon" aria-hidden="true">🎁</span>
+            <span class="trait-number">01</span>
+            <h3>Generous</h3>
+            <p>He is generous.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-icon" aria-hidden="true">😊</span>
+            <span class="trait-number">02</span>
+            <h3>Polite</h3>
+            <p>He is polite.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-icon" aria-hidden="true">🧠</span>
+            <span class="trait-number">03</span>
+            <h3>Intelligent</h3>
+            <p>He is intelligent.</p>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 
   <nav class="controls" aria-label="Presentation controls">
     <div class="controls-inner">
       <button id="prev" type="button" aria-label="Previous slide">←</button>
-      <span id="counter">1 / 3</span>
+      <span id="counter">1 / 5</span>
       <button id="next" type="button" aria-label="Next slide">→</button>
     </div>
   </nav>
@@ -870,6 +973,7 @@
     const next = document.getElementById('next');
     const counter = document.getElementById('counter');
     let current = 0;
+    const miniDeckSlideIndex = slides.findIndex(slide => slide.querySelector('.mini-deck'));
 
     function showSlide(index) {
       current = Math.max(0, Math.min(index, slides.length - 1));
@@ -882,7 +986,7 @@
     previous.addEventListener('click', () => showSlide(current - 1));
     next.addEventListener('click', () => showSlide(current + 1));
     document.addEventListener('keydown', event => {
-      if (current === slides.length - 1) {
+      if (current === miniDeckSlideIndex) {
         if (event.key === 'ArrowLeft') showMiniSlide(miniCurrent - 1);
         if (event.key === 'ArrowRight') showMiniSlide(miniCurrent + 1);
         return;
