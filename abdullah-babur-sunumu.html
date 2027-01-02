@@ -612,6 +612,54 @@
       line-height: 1.6;
     }
 
+    .physical-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .physical-photo {
+      width: min(100%, 360px);
+      margin: 0 auto;
+    }
+
+    .physical-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      object-fit: cover;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .physical-photo figcaption {
+      margin-top: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .physical-layout .trait-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .physical-layout .trait-card {
+      padding: 18px 20px;
+    }
+
+    .physical-layout .trait-icon {
+      margin-bottom: 12px;
+      font-size: 2.4rem;
+    }
+
+    @media (max-width: 800px) {
+      .physical-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .controls {
       position: fixed;
       right: 0;
@@ -906,26 +954,34 @@
           <p class="eyebrow">Abdullah Babur</p>
           <h2>Physical Features</h2>
         </div>
-        <p class="timeline-instruction">Three things that stand out about him.</p>
-        <div class="trait-grid">
-          <article class="trait-card">
-            <span class="trait-icon" aria-hidden="true">📏</span>
-            <span class="trait-number">01</span>
-            <h3>Tall</h3>
-            <p>He is tall.</p>
-          </article>
-          <article class="trait-card">
-            <span class="trait-icon" aria-hidden="true">😎</span>
-            <span class="trait-number">02</span>
-            <h3>Handsome</h3>
-            <p>He is handsome.</p>
-          </article>
-          <article class="trait-card">
-            <span class="trait-icon" aria-hidden="true">💇‍♂️</span>
-            <span class="trait-number">03</span>
-            <h3>Straight black hair</h3>
-            <p>He has straight black hair.</p>
-          </article>
+        <div class="physical-layout">
+          <figure class="physical-photo">
+            <img class="physical-photo-img" alt="Abdullah Babur">
+            <figcaption>Abdullah Babur</figcaption>
+          </figure>
+          <div>
+            <p class="timeline-instruction">Three things that stand out about him.</p>
+            <div class="trait-grid">
+              <article class="trait-card">
+                <span class="trait-icon" aria-hidden="true">📏</span>
+                <span class="trait-number">01</span>
+                <h3>Tall</h3>
+                <p>He is tall.</p>
+              </article>
+              <article class="trait-card">
+                <span class="trait-icon" aria-hidden="true">😎</span>
+                <span class="trait-number">02</span>
+                <h3>Handsome</h3>
+                <p>He is handsome.</p>
+              </article>
+              <article class="trait-card">
+                <span class="trait-icon" aria-hidden="true">💇‍♂️</span>
+                <span class="trait-number">03</span>
+                <h3>Straight black hair</h3>
+                <p>He has straight black hair.</p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1088,6 +1144,12 @@
     miniDots.forEach((dot, dotIndex) => dot.addEventListener('click', () => showMiniSlide(dotIndex)));
 
     showMiniSlide(0);
+
+    const firstPortrait = document.querySelector('.portrait img');
+    const physicalPortrait = document.querySelector('.physical-photo img');
+    if (firstPortrait && physicalPortrait) {
+      physicalPortrait.src = firstPortrait.src;
+    }
 
     showSlide(0);
   </script>
