@@ -660,6 +660,35 @@
       }
     }
 
+    .thanks-content {
+      display: grid;
+      place-items: center;
+      min-height: 480px;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .thanks-emoji {
+      display: block;
+      margin-bottom: 24px;
+      font-size: clamp(4rem, 10vw, 7rem);
+      animation: emojiBob 3s ease-in-out infinite;
+    }
+
+    .thanks-content h2 {
+      margin: 0 auto 20px;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .thanks-content > p:last-child {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.7;
+    }
+
     .controls {
       position: fixed;
       right: 0;
@@ -1012,13 +1041,21 @@
           </article>
         </div>
       </section>
+      <section class="slide" aria-label="Thank you">
+        <div class="thanks-content">
+          <span class="thanks-emoji" aria-hidden="true">💛</span>
+          <p class="eyebrow">The end</p>
+          <h2>Thank you for listening!</h2>
+          <p>I appreciate your time and attention. I hope you enjoyed my presentation about my friend Abdullah Babur.</p>
+        </div>
+      </section>
     </div>
   </main>
 
   <nav class="controls" aria-label="Presentation controls">
     <div class="controls-inner">
       <button id="prev" type="button" aria-label="Previous slide">←</button>
-      <span id="counter">1 / 5</span>
+      <span id="counter">1 / 6</span>
       <button id="next" type="button" aria-label="Next slide">→</button>
     </div>
   </nav>
